@@ -1,0 +1,49 @@
+<?php $this->startSection('title', 'Accueil'); ?>
+<?php $_shouldextend[1]=1; ?>
+
+<?php $this->startSection('content'); ?>
+ <section>
+ <h1>Mes compétences</h1>
+
+ <ul id="picsprojects">
+
+ <?php $__currentLoopData = $listeCompetences; $this->addLoop($__currentLoopData);$this->getFirstLoop();
+ foreach($__currentLoopData as $competence): $loop = $this->incrementLoopIndices();  ?> 
+
+ <li>
+
+ <?php
+ $card = [
+ 'src' => asset($competence['photo']),
+ 'alt' => $competence['nom'],
+ 'href' => route('competence.show', ['id' => $competence['id']])
+ ];
+
+ view('components.card', compact('card'));
+ ?>
+
+ <a href="<?= route('competence.update', ['id' => $competence['id']]) ?>">
+ Modifier
+ </a>
+
+ <p>
+ <a href="<?= route('competence.delete', ['id' => $competence['id']]) ?>">
+ Supprimer
+ </a>
+ </p>
+
+ </li>
+
+ <?php endforeach; $this->popLoop(); $loop = $this->getFirstLoop(); ?>
+
+ </ul>
+ </section>
+
+ <section>
+ <a href="<?= route('competence.create') ?>">
+ Ajouter une compétence
+ </a>
+ </section>
+
+ <?php $this->stopSection(); ?>
+<?php if (isset($_shouldextend[1])) { echo $this->runChild('base'); } ?>

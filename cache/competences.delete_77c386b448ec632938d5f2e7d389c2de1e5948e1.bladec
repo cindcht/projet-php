@@ -1,0 +1,28 @@
+<?php $this->startSection('title', 'Accueil'); ?>
+<?php $_shouldextend[1]=1; ?>
+
+<?php $this->startSection('content'); ?>
+ <h1>Supprimer la compétence</h1>
+
+ <form action="" method="post">
+ <button type="submit" name="supprimer">
+ Confirmer la suppression
+ </button>
+
+ <a href="<?= route('competence.index') ?>">
+ Annuler
+ </a>
+</form>
+
+ <?php
+ $card = [
+ 'src' => asset($competence['photo']),
+ 'alt' => $competence['nom'],
+ 'href' => route('competence.show', ['id' => $competence['id']])
+ ];
+
+ view('components.card', compact('card'));
+ ?>
+
+ <?php $this->stopSection(); ?>
+<?php if (isset($_shouldextend[1])) { echo $this->runChild('base'); } ?>
