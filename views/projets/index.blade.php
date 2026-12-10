@@ -2,43 +2,40 @@
 @extends('base')
 
 @section('content')
-        <section>
-            <h1>Mes créations / projets</h1>
+    <section>
+        <h1>Mes créations / projets</h1>
 
-            <p>Cliquez sur l'image pour avoir la description.</p>
+        <p>Cliquez sur l'image pour avoir la description.</p>
 
-            <ul id="picsprojects">
+        <ul id="picsprojects">
 
-                 @foreach ($listeProjets as $projet) 
-
-                    <li>
-                        <?php
-                        $card = [
+            @foreach ($listeProjets as $projet)
+                <li>
+                    @include('components.card', [
+                        'card' => [
                             'src' => asset($projet['photo']),
                             'alt' => $projet['nom'],
-                            'href' => route('projet.show', ['id' => $projet['id']])
-                        ];
+                            'href' => route('projet.show', ['id' => $projet['id']]),
+                        ],
+                    ]);
 
-                        view('components.card', compact('card'));
-                        ?>
 
-                        <a href="<?= route('projet.update', ['id' => $projet['id']]) ?>">
-                            Modifier
+                    <a href="{{ route('projet.update', ['id' => $projet['id']]) }}">
+                        Modifier
+                    </a>
+
+                    <p>
+                        <a href="{{ route('projet.delete', ['id' => $projet['id']]) }}">
+                            Supprimer
                         </a>
+                    </p>
+                </li>
+            @endforeach
 
-                        <p>
-                            <a href="<?= route('projet.delete', ['id' => $projet['id']]) ?>">
-                                Supprimer
-                            </a>
-                        </p>
-                    </li>
+        </ul>
+    </section>
 
-                 @endforeach
-
-            </ul>
-        </section>
-
-        <section>
-            <a href="<?= route('projet.create') ?>">Ajouter un projet</a>
-        </section>
-  @endsection
+    <section>
+        <a href="{{ route('projet.create') }}">Ajouter un projet</a>
+    </section>
+@endsection
